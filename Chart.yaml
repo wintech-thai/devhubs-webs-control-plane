@@ -31,3 +31,9 @@ dependencies:
     condition: dev-hubs-web.enabled
     repository: "https://charts.visonneau.fr/"
     version: "0.0.14"
+
+  - name: "generic-app"
+    alias: please-access-web
+    condition: please-access-web.enabled
+    repository: "https://charts.visonneau.fr/"
+    version: "0.0.14"

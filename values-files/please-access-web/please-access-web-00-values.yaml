@@ -1,0 +1,24 @@
+
+please-access-web:
+  enabled: true
+  nameOverride: please-access-web
+
+  ingress:
+    enabled: false
+
+  podDisruptionBudget:
+    enabled: false
+
+  pods:
+    controller: deployment
+
+    image:
+      name: pjamenaja/please-access-web
+
+  service:
+    enabled: true
+    ports:
+      - port: 80
+        targetPort: 3000
+        protocol: TCP
+        name: http

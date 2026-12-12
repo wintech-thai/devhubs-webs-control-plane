@@ -1,0 +1,57 @@
+please-access-web:
+  pods:
+    replicas: 1
+
+    resources:
+      limits:
+        cpu: 200m
+        memory: 250Mi
+      requests:
+        cpu: 100m
+        memory: 100Mi
+
+    env:
+      - name: ENV_GROUP
+        value: 'dev'
+
+      - name: ENV_RUN
+        value: 'Development'
+
+      - name: NODE_ENV
+        value: 'Development'
+
+      # Contact Us form — Cloudflare Turnstile + SMTP.
+      # Site key is public by design, safe as a plain value; secret key and
+      # SMTP creds come from please-access-web-secrets (see
+      # templates/please-access-web/please-access-web-external-secret.yaml).
+      # This is a DEV-only Turnstile widget (domain: localhost) — swap for
+      # please-access.com's own production widget's keys before go-live.
+      - name: TURNSTILE_SITE_KEY
+        value: '0x4AAAAAAFKvgcfwhyOrzesI'
+
+      - name: SMTP_HOST
+        value: 'smtp-relay.gmail.com'
+
+      - name: SMTP_PORT
+        value: '587'
+
+      - name: CONTACT_TO_EMAIL
+        value: 'contact@dev-hubs.com'
+
+      - name: TURNSTILE_SECRET_KEY
+        valueFrom:
+          secretKeyRef:
+            name: please-access-web-secrets
+            key: TURNSTILE_SECRET_KEY
+
+      - name: SMTP_USER
+        valueFrom:
+          secretKeyRef:
+            name: please-access-web-secrets
+            key: SMTP_USER
+
+      - name: SMTP_PASSWORD
+        valueFrom:
+          secretKeyRef:
+            name: please-access-web-secrets
+            key: SMTP_PASSWORD
