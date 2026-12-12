@@ -23,8 +23,9 @@ please-payment:
       - name: NEXT_PUBLIC_API_URL
         value: 'https://api-dev.please-payment.com'
 
+      # Public domain hits a self-signed cert from inside the cluster — use the namespace-qualified internal service instead
       - name: BACKEND_URL
-        value: 'http://please-payment-dev-onix-api'
+        value: 'http://please-payment-dev-onix-api.please-payment-development.svc.cluster.local'
 
       - name: ADMIN_DOCS_URL
         value: 'https://admin-dev.please-payment.com'
