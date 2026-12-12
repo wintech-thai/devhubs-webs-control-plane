@@ -20,13 +20,10 @@ please-access-web:
       - name: NODE_ENV
         value: 'Production'
 
-      # TODO: TURNSTILE_SITE_KEY below is still the DEV widget's key (domain:
-      # localhost) — it will fail verification on the real prod domain.
-      # Replace with please-access.com's own production Turnstile widget's
-      # site key before this goes live (see please-access-web-external-secret.yaml
-      # for the matching secret key, which ops manages separately).
+      # please-access.com's own production Turnstile widget (secret key via
+      # TURNSTILE_CF_KEY_ACCESS_PROD, see please-access-web-external-secret.yaml)
       - name: TURNSTILE_SITE_KEY
-        value: '0x4AAAAAAFKvgcfwhyOrzesI'
+        value: '0x4AAAAAAGsK_GNREK2xRJry'
 
       - name: SMTP_HOST
         value: 'smtp-relay.gmail.com'
