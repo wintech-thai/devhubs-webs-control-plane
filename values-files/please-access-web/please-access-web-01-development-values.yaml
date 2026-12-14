@@ -55,3 +55,9 @@ please-access-web:
           secretKeyRef:
             name: please-access-web-secrets
             key: SMTP_PASSWORD
+
+      - name: PA_API_KEY
+        valueFrom:
+          secretKeyRef:
+            name: please-access-web-secrets
+            key: PA_API_KEY
