@@ -2,4 +2,4 @@
 dev-hubs-web:
   pods:
     image:
-      tag: "develop-4f38757"
+      tag: "main-84383ea"
