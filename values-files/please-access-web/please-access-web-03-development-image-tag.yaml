@@ -2,4 +2,4 @@
 please-access-web:
   pods:
     image:
-      tag: "main-88ecb40"
+      tag: "develop-089e02c"
