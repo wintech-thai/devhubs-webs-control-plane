@@ -20,8 +20,10 @@ please-access-web:
       - name: NODE_ENV
         value: 'Production'
 
+      # Internal short name never resolves — please-access-prod-onix-api runs
+      # on a separate cluster, confirmed ENOTFOUND in pod logs.
       - name: BACKEND_URL
-        value: 'http://please-access-prod-onix-api'
+        value: 'https://api.please-access.com'
 
       # please-access.com's own production Turnstile widget (secret key via
       # TURNSTILE_CF_KEY_ACCESS_PROD, see please-access-web-external-secret.yaml)
