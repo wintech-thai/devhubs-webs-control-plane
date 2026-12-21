@@ -20,6 +20,9 @@ please-access-web:
       - name: NODE_ENV
         value: 'Production'
 
+      - name: BACKEND_URL
+        value: 'http://please-access-prod-onix-api'
+
       # please-access.com's own production Turnstile widget (secret key via
       # TURNSTILE_CF_KEY_ACCESS_PROD, see please-access-web-external-secret.yaml)
       - name: TURNSTILE_SITE_KEY
