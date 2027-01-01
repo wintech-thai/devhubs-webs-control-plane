@@ -37,3 +37,9 @@ dependencies:
     condition: please-access-web.enabled
     repository: "https://charts.visonneau.fr/"
     version: "0.0.14"
+
+  - name: "generic-app"
+    alias: xgarages-web
+    condition: xgarages-web.enabled
+    repository: "https://charts.visonneau.fr/"
+    version: "0.0.14"
