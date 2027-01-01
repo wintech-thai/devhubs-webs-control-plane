@@ -20,15 +20,16 @@ xgarages-web:
       - name: NODE_ENV
         value: 'Development'
 
-      # Contact Us form — Cloudflare Turnstile + SMTP.
-      # Dev uses Cloudflare's official public "always passes" test keypair
-      # (documented, safe to commit) since x-garages.com has no Turnstile
-      # widget registered yet — swap for a real site-specific key before go-live.
+      # Real x-garages.com Turnstile widget (single widget covers both
+      # web-dev.x-garages.com and x-garages.com hostnames).
       - name: TURNSTILE_SITE_KEY
-        value: '1x00000000000000000000AA'
+        value: '0x4AAAAAAHMi0B0_gJcwQdDF'
 
       - name: TURNSTILE_SECRET_KEY
-        value: '1x0000000000000000000000000000000AA'
+        valueFrom:
+          secretKeyRef:
+            name: xgarages-web-secrets
+            key: TURNSTILE_SECRET_KEY
 
       - name: SMTP_HOST
         value: 'smtp-relay.gmail.com'

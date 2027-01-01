@@ -20,15 +20,16 @@ xgarages-web:
       - name: NODE_ENV
         value: 'Production'
 
-      # TODO: x-garages.com has no Turnstile widget registered in Cloudflare yet.
-      # Using the official public "always passes" test keypair as a placeholder
-      # (same as dev) — swap for a real production site key/secret once the
-      # client registers the domain in Cloudflare Turnstile.
+      # Real x-garages.com Turnstile widget (single widget covers both
+      # web-dev.x-garages.com and x-garages.com hostnames).
       - name: TURNSTILE_SITE_KEY
-        value: '1x00000000000000000000AA'
+        value: '0x4AAAAAAHMi0B0_gJcwQdDF'
 
       - name: TURNSTILE_SECRET_KEY
-        value: '1x0000000000000000000000000000000AA'
+        valueFrom:
+          secretKeyRef:
+            name: xgarages-web-secrets
+            key: TURNSTILE_SECRET_KEY
 
       - name: SMTP_HOST
         value: 'smtp-relay.gmail.com'
