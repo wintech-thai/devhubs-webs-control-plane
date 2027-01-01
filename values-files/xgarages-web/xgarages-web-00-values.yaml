@@ -1,0 +1,24 @@
+
+xgarages-web:
+  enabled: true
+  nameOverride: xgarages-web
+
+  ingress:
+    enabled: false
+
+  podDisruptionBudget:
+    enabled: false
+
+  pods:
+    controller: deployment
+
+    image:
+      name: pjamenaja/xgarages-web
+
+  service:
+    enabled: true
+    ports:
+      - port: 80
+        targetPort: 3000
+        protocol: TCP
+        name: http

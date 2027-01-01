@@ -1,0 +1,52 @@
+xgarages-web:
+  pods:
+    replicas: 1
+
+    resources:
+      limits:
+        cpu: 200m
+        memory: 250Mi
+      requests:
+        cpu: 100m
+        memory: 100Mi
+
+    env:
+      - name: ENV_GROUP
+        value: 'dev'
+
+      - name: ENV_RUN
+        value: 'Development'
+
+      - name: NODE_ENV
+        value: 'Development'
+
+      # Contact Us form — Cloudflare Turnstile + SMTP.
+      # Dev uses Cloudflare's official public "always passes" test keypair
+      # (documented, safe to commit) since x-garages.com has no Turnstile
+      # widget registered yet — swap for a real site-specific key before go-live.
+      - name: TURNSTILE_SITE_KEY
+        value: '1x00000000000000000000AA'
+
+      - name: TURNSTILE_SECRET_KEY
+        value: '1x0000000000000000000000000000000AA'
+
+      - name: SMTP_HOST
+        value: 'smtp-relay.gmail.com'
+
+      - name: SMTP_PORT
+        value: '587'
+
+      - name: CONTACT_TO_EMAIL
+        value: 'contact@dev-hubs.com'
+
+      - name: SMTP_USER
+        valueFrom:
+          secretKeyRef:
+            name: xgarages-web-secrets
+            key: SMTP_USER
+
+      - name: SMTP_PASSWORD
+        valueFrom:
+          secretKeyRef:
+            name: xgarages-web-secrets
+            key: SMTP_PASSWORD
