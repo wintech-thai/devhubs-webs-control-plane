@@ -2,4 +2,4 @@
 xgarages-web:
   pods:
     image:
-      tag: "develop-pending"
+      tag: "v0.0.1"
